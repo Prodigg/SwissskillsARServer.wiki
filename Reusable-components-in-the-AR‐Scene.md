@@ -2,6 +2,10 @@
 
 The purpose of this document is to Document reusable components in the AR-Scene and how to integrate it into other codebases. 
 
+# general
+
+Both the Sensor Info Plane and the Error Info Plane have a parent node that is used to position and scale the Info Planes. 
+
 # Sensor Info Plane 
 
 The Sensor Info Plane Displays useful information about the sensors. 
@@ -11,7 +15,99 @@ The Sensor Info Plane Displays useful information about the sensors.
 
 ![SensorInfoPlane](https://github.com/user-attachments/assets/b3171c3b-c018-4e0a-a788-16d843ac8c2a)
 
+❶: This is the name of the sensor. 
+❷: This shows if the sensor is active or not (from the standpoint of the PLC)
+❸: This is a link to the datasheet of the sensor if provided. 
+❹: This is the description of the sensor. 
 
+## implementation in the AR-Scene
+
+>[!IMPORTANT]
+>The implementation bellow is **NOT** the same Sensor Info Plane
+
+```xml
+<!-- diplaying a sensor info plain -->
+    <NODE tx="20" ty="5" tz="0" rx="0" sxyz="5" view="sensorInfo,all" show="true">
+      <!-- backround -->
+      <NODE tx="2" ty="-0.01" tz="-2" rx="0" sxyz="4" view="sensorInfo,all" show="true">
+        <MODEL file="planexy" texture="images/backround_color.png"/>
+      </NODE>
+
+      <!-- sensor PLC value (off)-->
+      <NODE tx="0.5" ty="0" tz="-0.5" rx="0" sxyz="1" view="sensorInfo,all" collapse="@anim:PneumaticOkB20_sensorStatus">
+        <MODEL file="planexy" texture="images/signal_off.png"/>
+      </NODE>
+
+      <!-- sensor PLC value (on)-->
+      <NODE tx="0.5" ty="0" tz="-0.5" rx="0" sxyz="1" view="sensorInfo,all" show="@anim:PneumaticOkB20_sensorStatus">
+        <MODEL file="planexy" texture="images/signal_on.png"/>
+      </NODE>
+
+      <!-- sensor documnetation-->
+      <NODE tx="0.5" ty="0" tz="-1.5" rx="0" sxyz="1" view="sensorInfo,all" show="false"> <!-- no documentation avalable -->
+        <MODEL file="planexy" texture="images/book_squared_colored.png">
+          <LINK refer="http://192.168.1.77:8000/documentation/defaultDocumentation.pdf"/>
+        </MODEL>
+      </NODE>
+
+      <!-- sensor name -->
+      <NODE tx="1.3" ty="0" tz="0" rx="90.0" sxyz="0.05" view="sensorInfo,all" show="true">
+        <TEXT rgba="#000000ff" width="50" backrgba="#ffffff00" label="Pneumatic ok B20"/>
+      </NODE>
+
+      <!-- optional description -->
+      <NODE tx="0.1" ty="0" tz="-2.2" rx="90.0" sxyz="0.02" view="sensorInfo,all" show="true">
+        <TEXT rgba="#000000ff" width="190" backrgba="#ffffff00" label="This sensor operates within a range of 0.4 to 1 MPa and can be configured to switch at a specific threshold. Operating voltage: 15–30V DC. Pressure range: 0.4–1 MPa. Festo part number: 8025360."/>
+      </NODE>
+    </NODE>
+```
+
+First is the background of the Sensor Info Plane.
+```xml
+<!-- sensor PLC value (off)-->
+<NODE tx="0.5" ty="0" tz="-0.5" rx="0" sxyz="1" view="sensorInfo,all" collapse="@anim:PneumaticOkB20_sensorStatus">
+  <MODEL file="planexy" texture="images/signal_off.png"/>
+</NODE>
+
+<!-- sensor PLC value (on)-->
+<NODE tx="0.5" ty="0" tz="-0.5" rx="0" sxyz="1" view="sensorInfo,all" show="@anim:PneumaticOkB20_sensorStatus">
+  <MODEL file="planexy" texture="images/signal_on.png"/>
+</NODE>
+```
+
+When implementing a new Sensor Info Plane change on both the `on` and `off` node the variable behind the `@anim:` tag to the correct sensor status from the PLC. 
+
+
+Next comes the link to the documentation. 
+```xml 
+<!-- sensor documnetation-->
+<NODE tx="0.5" ty="0" tz="-1.5" rx="0" sxyz="1" view="sensorInfo,all" show="false"> <!-- no documentation avalable -->
+  <MODEL file="planexy" texture="images/book_squared_colored.png">
+    <LINK refer="http://192.168.1.77:8000/documentation/defaultDocumentation.pdf"/>
+  </MODEL>
+</NODE>
+```
+
+When changing the documentation, change the link and set `show` to `"true"` (also remove the "no documentation avalable" comment).
+
+The datasheets are provided through the same Web server that hosts the files for the AR-Server.
+
+ 
+Next comes the name of the sensor and the description. 
+
+```xml 
+<!-- sensor name -->
+<NODE tx="1.3" ty="0" tz="0" rx="90.0" sxyz="0.05" view="sensorInfo,all" show="true">
+  <TEXT rgba="#000000ff" width="50" backrgba="#ffffff00" label="Pneumatic ok B20"/>
+</NODE>
+
+<!-- optional description -->
+<NODE tx="0.1" ty="0" tz="-2.2" rx="90.0" sxyz="0.02" view="sensorInfo,all" show="true">
+  <TEXT rgba="#000000ff" width="190" backrgba="#ffffff00" label="This sensor operates within a range of 0.4 to 1 MPa and can be configured to switch at a specific threshold. Operating voltage: 15–30V DC. Pressure range: 0.4–1 MPa. Festo part number: 8025360."/>
+</NODE>
+```
+
+These are strate forward to change. To change the name or description, change in the `TEXT` node the `lable` value. 
 
 # Error Info Plane 
 
