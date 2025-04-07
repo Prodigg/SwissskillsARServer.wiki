@@ -1,6 +1,6 @@
 Welcome to the SwissskillsARServer wiki!
 
-Here the AR server is documented in detail.
+Here the AR server and middleware is documented in detail.
 
 # Purpose
 
