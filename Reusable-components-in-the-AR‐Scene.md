@@ -111,21 +111,86 @@ These are strate forward to change. To change the name or description, change in
 
 # Error Info Plane 
 
-The Error Info Plane displays usefull information about a particular error that is **active**. 
+The Error Info Plane displays useful information about a particular error that is **active**. 
 
 >[!IMPORTANT]
 >The Error Info Plane is only shown, when a particular error is active. It doesn't show inactive errors. 
 
+The implementation of the Error Info Plane is this:
+```xml 
+<!-- diplaying error info plain (ERR-PNEU-LOW-PR-402) -->
+<NODE tx="20 " ty="5" tz="30.3" rx="0" sxyz="5" view="errors,all" show="true" collapse="@anim:ERR_PNEU_LOW_PR_402">
+  <!-- backround -->
+  <NODE tx="2" ty="-0.01" tz="-2" rx="0" sxyz="4" view="errors,all" show="true">
+    <MODEL file="planexy" texture="images/backround_color_error.png"/>
+  </NODE>
 
+  <!-- error name -->
+  <NODE tx="0.1" ty="0" tz="0" rx="90.0" sxyz="0.05" view="errors,all" show="true">
+    <TEXT rgba="#ffffffff" width="77" backrgba="#ffffff00" label="ERR-PNEU-LOW-PR-402"/>
+  </NODE>
+
+  <!-- optional error description -->
+  <NODE tx="0.1" ty="0" tz="-1.2" rx="90.0" sxyz="0.02" view="errors,all" show="true">
+    <TEXT rgba="#ffffffff" width="190" backrgba="#ffffff00" label="Low Pneumatic Pressure | The pneumatic system is operating below the required pressure."/>
+  </NODE>
+
+  <!-- optional potential causes or additional information -->
+  <NODE tx="0.1" ty="0" tz="-2.7" rx="90.0" sxyz="0.02" view="errors,all" show="true">
+    <TEXT rgba="#ffffffff" width="190" backrgba="#ffffff00" label="Recommended actions: This could be due to a leak, insufficient air supply, malfunctioning compressor, or pressure regulator issues. Check for leaks, verify air supply and compressor operation, and ensure that pressure regulators are correctly set."/>
+  </NODE>
+</NODE>
+``
+
+The Error Info Plane is simpler as the Sensor Info Plane, because it has no interactive element. 
+
+First comes the parent node, if the error isn't active, all components of the Error Info Plane are hidden by the parent Node. 
+
+```xml 
+<NODE tx="20 " ty="5" tz="30.3" rx="0" sxyz="5" view="errors,all" show="true" collapse="@anim:ERR_PNEU_LOW_PR_402">
+```
+
+If the error is changed, change the variable for the `collapse` parameter. 
+Also change the comment infront of the parent Node to match the error.
+
+after that comes the backround for the Error Info Plane. 
+
+```xml 
+<!-- backround -->
+<NODE tx="2" ty="-0.01" tz="-2" rx="0" sxyz="4" view="errors,all" show="true">
+  <MODEL file="planexy" texture="images/backround_color_error.png"/>
+</NODE>
+```
+
+The rest is text for displaying information about the error. 
+
+```xml 
+<!-- error name -->
+<NODE tx="0.1" ty="0" tz="0" rx="90.0" sxyz="0.05" view="errors,all" show="true">
+  <TEXT rgba="#ffffffff" width="77" backrgba="#ffffff00" label="ERR-PNEU-LOW-PR-402"/>
+</NODE>
+
+<!-- optional error description -->
+<NODE tx="0.1" ty="0" tz="-1.2" rx="90.0" sxyz="0.02" view="errors,all" show="true">
+  <TEXT rgba="#ffffffff" width="190" backrgba="#ffffff00" label="Low Pneumatic Pressure | The pneumatic system is operating below the required pressure."/>
+</NODE>
+
+<!-- optional potential causes or additional information -->
+<NODE tx="0.1" ty="0" tz="-2.7" rx="90.0" sxyz="0.02" view="errors,all" show="true">
+  <TEXT rgba="#ffffffff" width="190" backrgba="#ffffff00" label="Recommended actions: This could be due to a leak, insufficient air supply, malfunctioning compressor, or pressure regulator issues. Check for leaks, verify air supply and compressor operation, and ensure that pressure regulators are correctly set."/>
+</NODE>
+```
+
+for changing these texts change in the `TEXT` node the `label` parameter to the desired text. 
 
 # Image Marker Template
 
-The Image Marker Template is not a comeponent itself, but a template that is used for all the markers in the AR scene. 
+The Image Marker Template is not a component itself, but a template that is used for all the markers in the AR scene. 
 This Template includes: 
 
 - a visual indicator that the marker was detected. 
-- a debug lable to find out what the name of the marker is. 
-- a standadised representation and implentation of a maker in code. 
+- a debug label to find out what the name of the marker is. 
+- a standardized representation and implantation of a maker in code. 
 
 The Template looks like this:
 
@@ -147,7 +212,7 @@ The Template looks like this:
   </IMGTARGET>
 ```
 
-The `[...]` represents additional xml where the nodes are defined. Like an Sensor Info Plane or an Error Info Plane.
+The `[...]` represents additional XML where the nodes are defined. Like an Sensor Info Plane or an Error Info Plane.
 
 First is the marker description and marker name written. 
 ```xml
