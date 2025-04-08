@@ -9,11 +9,10 @@ The puropse of this wiki is to document the AR-Server and middleware.
 # Documented aspects 
 
 1. Primer on AR-Scenes for the Festo Diadactic AR app
-2. Structure of the AR-Scene
-3. Markes and how to generate them
-4. Reusable components in the AR-Scene
-5. Communication interface between the AR-Scene and the PLC
-6. Pitfalls of the Festo Diadactic AR app
+2. Markes and how to generate them
+3. Reusable components in the AR-Scene
+4. Communication interface between the AR-Scene and the PLC
+5. Pitfalls of the Festo Diadactic AR app
 
 # Additional Resurces
 
