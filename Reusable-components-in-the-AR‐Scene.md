@@ -15,10 +15,10 @@ The Sensor Info Plane Displays useful information about the sensors.
 
 ![SensorInfoPlane](https://github.com/user-attachments/assets/b3171c3b-c018-4e0a-a788-16d843ac8c2a)
 
-❶: This is the name of the sensor. 
-❷: This shows if the sensor is active or not (from the standpoint of the PLC)
-❸: This is a link to the datasheet of the sensor if provided. 
-❹: This is the description of the sensor. 
+- ❶: This is the name of the sensor. 
+- ❷: This shows if the sensor is active or not (from the standpoint of the PLC)
+- ❸: This is a link to the datasheet of the sensor if provided. 
+- ❹: This is the description of the sensor. 
 
 ## implementation in the AR-Scene
 
