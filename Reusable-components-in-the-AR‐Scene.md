@@ -116,6 +116,12 @@ The Error Info Plane displays useful information about a particular error that i
 >[!IMPORTANT]
 >The Error Info Plane is only shown, when a particular error is active. It doesn't show inactive errors. 
 
+![Screenshot_20250408_191505_Festo Didactic AR](https://github.com/user-attachments/assets/03c42314-bff3-4901-8a8b-9e46eb0ea73f)
+
+- ❶: This is the name of the Error. 
+- ❷: This is the description of the error.
+- ❸: This describes potential causes or additional information.
+
 The implementation of the Error Info Plane is this:
 ```xml 
 <!-- diplaying error info plain (ERR-PNEU-LOW-PR-402) -->
@@ -191,6 +197,11 @@ This Template includes:
 - a visual indicator that the marker was detected. 
 - a debug label to find out what the name of the marker is. 
 - a standardized representation and implantation of a maker in code. 
+
+![Screenshot_20250408_192016_Festo Didactic AR](https://github.com/user-attachments/assets/d8436ca0-573b-4ba7-addb-28baa2b245a1)
+
+- ❶: This is the "marker was found" indecator.
+- ❷: This is the debug text.
 
 The Template looks like this:
 
