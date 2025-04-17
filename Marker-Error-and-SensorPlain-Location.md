@@ -21,10 +21,13 @@ This page details the location of the ErrorInfoPlain and SensorInfoPlain.
   - SensorInfoPlain: -52BG5
   - ErrorInfoPlain:  ERR-LD-START-RIGHT-408-TIMEOUT
 - ➌ 21aa8611-975a-4cd7-8d64-fbb39c7b54c3.jpg
+  - ErrorInfoPlain:  ERR-Y3-MOVE-408-TIMEOUT
+  - ErrorInfoPlain:  ERR-Y3-START-DOWN-408-TIMEOUT
+  - ErrorInfoPlain:  ERR-Y3-START-UP-408-TIMEOUT
 - ➍ cae50e59-0e1b-48a3-ba48-5f90d2106ced.jpg
-  - ErrorInfoPlain:  
-  - ErrorInfoPlain:  
-  - ErrorInfoPlain:  
+  - ErrorInfoPlain:  ERR-Y2-MOVE-408-TIMEOUT
+  - ErrorInfoPlain:  ERR-Y2-START-DOWN-408-TIMEOUT
+  - ErrorInfoPlain:  ERR-Y2-START-UP-408-TIMEOUT
 - ➎ 5c7d8221-0852-418d-a3ef-e39b266c6bf8.jpg
   - SensorInfoPlain: -52BG4
   - SensorInfoPlain: -52BG3
